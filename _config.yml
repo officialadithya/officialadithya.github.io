@@ -10,7 +10,6 @@ email: abhaskara@mit.edu
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
  Adithya Bhaskara's website.
 footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: computational-social-choice, mathematical-democracy, politics, ai-safety, algorithmic-game-theory, econ-cs, cs-theory, mathematics, mit # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -667,3 +666,48 @@ jsonresume:
   - languages
   - interests
   - references
+
+# -----------------------------------------------------------------------------
+# Redesign
+# -----------------------------------------------------------------------------
+# The settings above follow _config.yml. These additions cover page front
+# matter and design choices that were originally outside the site config.
+# Run node build.mjs after editing, or node standalone.mjs for a preview.
+
+redesign:
+  # About page
+  profile:
+    image: adithya.jpg # filename in dist/assets/
+    alt: adithya.jpg
+  affiliation: MIT EECS
+  music_email: mahler@mit.edu
+  show_music_note: true
+  selected_papers: true
+  social: true
+
+  # Menu order. Omitting an item hides its link and keeps the page.
+  navigation: [about, cv, publications, teaching, news, voterdle, blog, law_blog, symphonies]
+  cv_path: /assets/pdf/resume/cv.pdf
+
+  # Law blog
+  law_blog_name: animus curiae
+  law_blog_description: adithya's blog on topics in law, politics, and democracy.
+
+  # Campus panorama
+  campus:
+    image: charles.webp # filename in dist/assets/
+    show_on_homepage: true
+    show_on_subpages: true
+    description: Sailboats on the Charles River in front of MIT’s Great Dome and Stata Center
+
+  # Appearance
+  font: EB Garamond
+  accent: "#750014"
+  background: "#fffdf9"
+  dark_accent: "#ffa8b3"
+  dark_navigation: "#540010"
+  dark_background: "#191617"
+
+  # Keep the published dates. Clear either value to use the build date.
+  copyright_year: 2026
+  last_updated_date: "December 03, 2026" # last_updated above controls visibility

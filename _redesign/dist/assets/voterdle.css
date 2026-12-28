@@ -1,0 +1,45 @@
+/* Voterdle keeps its full-width grid, guess history and original feedback colors. */
+@font-face{font-family:"EB Garamond";font-weight:400;src:url("../assets/fonts/EBGaramond-Regular.woff") format("woff");font-display:swap}
+@font-face{font-family:"EB Garamond";font-weight:500 900;src:url("../assets/fonts/EBGaramond-Medium.woff") format("woff");font-display:swap}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;src:url("../assets/fonts/EBGaramond-Italic.woff") format("woff");font-display:swap}
+:root { --book:"EB Garamond",Garamond,Georgia,serif; --paper:#fffdf9; --ink:#211b1b; --ink-2:#2d2726; --ink-3:#665c5b; --rule:#c7b6ae; --rule-2:#e7ded8; --card: #fffdf9 }
+:root[data-theme="dark"] { --paper:#191617; --card:#211d1f; --brand:#ffabb6; --ink-3:#c7bcb8 }
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) { --paper:#191617; --card:#211d1f; --brand:#ffabb6; --ink-3:#c7bcb8 }
+}
+body { font-family:var(--book); font-size:1.19rem }
+h1,h2,h3,.ui,.mono,.btn,.tab,input[type=text],.glyph,.val,.modal h3,.modal .lbl { font-family:var(--book) !important }
+.wrap { padding:clamp(1rem,3.4vw,3rem) clamp(1rem,4vw,3.1rem) 3rem; max-width:76rem; gap:1.45rem }
+header.mast { border-top:0; padding:0 0 1.4rem; gap:1.28rem }
+.mast h1 { font-size:clamp(3rem,7.6vw,5.2rem); letter-spacing:-.034em; font-weight:400; text-transform:none; line-height:1.03 }
+.mast .sub,.backlink,.tab,.btn,.panel h2,.modal h3,.modal .lbl { text-transform:none !important; letter-spacing:0 !important; font-weight:400 }
+.backlink { font-size:1.14rem; line-height:1.4; color:var(--brand); margin-bottom:1.55rem }
+.backlink:hover { text-decoration:underline; text-underline-offset:.22em }
+.mast .sub { font-size:1.37rem; font-style:italic }
+.mast-actions { flex-wrap:wrap; gap:.6rem }
+.btn { padding:.48rem .9rem; line-height:1.24; font-size:1.12rem; border-radius:2px }
+.btn.primary { background:#750014; border-color:#750014; color:#fffdf9 }
+.tab { padding:.28rem 1.35rem .65rem; font-size:1.4rem; line-height:1.2 }
+.tab[aria-selected="true"] { font-style:italic }
+input[type=text] { font-size:1.28rem; line-height:1.24; border-color:var(--rule) }
+input[type=text]::placeholder { font-family:var(--book) }
+.guessbar .field { min-width:0 }
+.suggest > *, .countline, #game>p, #msg, .legend div, dl.axl dd, .proof, .tally, .share-note { font-size:1.09rem !important }
+.panel h2 { font-size:1.8rem; color:var(--brand); font-style:italic }
+.panel { box-shadow:none; border:0; background:none; padding:1.3rem 0; border-top:1px solid var(--rule) }
+.modal h2 { font-size:1.7rem; font-weight:500; line-height:1.2 }
+.modal h3 { font-size:1.25rem !important }
+.modal .lbl,.modal .eyebrow,.verdict,dl.axl dt,.foot,.namecol .meta,.bstack .bcount,.bstack li { font-size:.97rem !important }
+tbody td.namecol { font-size:1.09rem }
+.cell .val,thead th { font-size:.84rem; text-transform:none; letter-spacing:.01em }
+.cell .glyph { font-size:1rem }
+.foot { margin-top:.85rem }
+@media(max-width:36rem) {
+  .wrap { padding:1.3rem 4vw 2.8rem; gap:1.2rem }
+  .mast-actions { gap:.4rem }
+  .mast-actions .btn { padding:.5rem .55rem; min-width:unset; font-size:1.04rem }
+  .tab { font-size:1.21rem; padding:.4rem .8rem }
+  input[type=text] { font-size:1.07rem; padding:.76rem .6rem }
+  .guessbar .btn { padding-inline:.65rem }
+  .legend { grid-template-columns:1fr }
+}

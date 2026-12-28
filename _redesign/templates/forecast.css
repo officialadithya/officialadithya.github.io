@@ -1,0 +1,222 @@
+/* The two chambers get the whole reading width. The red site rail runs along
+   the top here so it never competes with the maps or cuts off a table. */
+@font-face {
+  font-family: "EB Garamond"; src: url("fonts/EBGaramond-Regular.woff") format("woff");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond"; src: url("fonts/EBGaramond-Italic.woff") format("woff");
+  font-style: italic; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond"; src: url("fonts/EBGaramond-Medium.woff") format("woff");
+  font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: "Inconsolata zi4"; src: url("fonts/Inconsolatazi4-Regular.woff") format("woff");
+  font-weight: 400; font-display: swap;
+}
+.edition { display: none }
+@media screen {
+  :root, :root[data-theme="light"] {
+    --bg: @@background@@;
+    --bg-elevated: @@background@@;
+    --bg-hover: #f4eee8;
+    --border: #dfd3ca;
+    --border-strong: #b6a29a;
+    --text: #211b1b;
+    --text-dim: #554846;
+    --text-faint: #685d5b;
+    --wine: @@accent@@;
+    --rail: @@accent@@;
+    --cream: #fff7e9;
+    --panel: var(--bg);
+    --accent-text: var(--wine);
+    --radius: 0;
+    --sans: "@@font@@", Garamond, "Hoefler Text", Georgia, serif;
+    --mono: "Inconsolata zi4", Menlo, monospace;
+    --measure: 73rem;
+    --gutter: clamp(1rem,4vw,3.75rem);
+    --ribbon: 3.55rem;
+  }
+  :root[data-theme="dark"] {
+    --bg: @@dark_background@@;
+    --bg-elevated: @@dark_background@@;
+    --bg-hover: #302829;
+    --border: #4d4141;
+    --border-strong: #776465;
+    --text: #fffbf7;
+    --text-dim: #dfd4cf;
+    --text-faint: #c7bcb8;
+    --wine: @@dark_accent@@;
+    --rail: @@dark_navigation@@;
+  }
+  body {
+    font-size: 1.1rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    text-rendering: optimizeLegibility;
+  }
+  button, select, input { font-family: inherit; font-variant-numeric: inherit }
+  code, pre { font-family: var(--mono) }
+  a { color: var(--wine); text-underline-offset: .18em }
+  :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px }
+  ::selection { color: var(--cream); background: var(--rail) }
+  .edition { display: block; background: var(--rail); color: var(--cream) }
+  body:has(.preview-document) .edition { display: none }
+  .edition nav, .app:not(.preview-document) {
+    width: min(var(--measure),100% - 2 * var(--gutter));
+    max-width: none;
+    margin-inline: auto;
+    padding: 0;
+  }
+  .edition nav { display: flex; align-items: center; height: var(--ribbon); gap: 1.05rem }
+  .edition a { font-size: 1.22rem; line-height: 1; color: inherit; padding-block: .6rem }
+  .edition .signature { font-style: italic; font-size: 1.41rem }
+  .edition .news-link::before {
+    content: ""; display: inline-block; vertical-align: -.17em;
+    height: .91em; border-left: 1px solid #fff7e97d; margin-right: 1rem;
+  }
+  .masthead-tools {
+    position: absolute; inset-block-start: 0;
+    right: max(var(--gutter),(100% - var(--measure)) / 2);
+    height: var(--ribbon); align-items: center;
+    margin: 0;
+  }
+  .theme-toggle { background: none; border: 0; padding: 0; gap: .28rem }
+  .theme-toggle .theme-btn {
+    padding: .6rem .32rem; background: none; color: var(--cream);
+    font: 400 1.03rem/1 var(--sans); border-radius: 0; opacity: .83;
+    text-underline-offset: .26em;
+  }
+  .theme-toggle .theme-btn.active, .theme-btn:hover {
+    opacity: 1; text-decoration: underline;
+  }
+  .theme-btn:focus-visible, .edition :focus-visible { outline-color: var(--cream) }
+
+  .app:not(.preview-document) { padding-block: clamp(1.6rem,3.15vw,3rem) 5rem }
+  .masthead { align-items: end; border-color: var(--wine); padding-bottom: 1.28rem; margin: 0 }
+  .masthead h1 {
+    font: 400 clamp(2.35rem,5.1vw,4.45rem)/1.03 var(--sans);
+    letter-spacing: -.037em; margin: 0 0 .66rem -.035em;
+    font-variant-numeric: lining-nums;
+  }
+  .masthead .sub { font: italic 1.13rem/1.32 var(--sans); font-variant-numeric: lining-nums }
+  .masthead .masthead-meta {
+    font: 400 1rem/1.42 var(--sans); font-variant-numeric: lining-nums;
+  }
+  .masthead strong { font-weight: 500 }
+  .tabs {
+    border-bottom: 1px solid var(--border-strong);
+    gap: 0 clamp(1.2rem,3.2vw,3.3rem); margin: 0 0 1.6rem;
+  }
+  .tab-divider { display: none }
+  .tabs .tab {
+    padding: .83rem 0 .73rem; margin-bottom: -1px; color: var(--text);
+    background: none; font: 400 1.32rem/1.18 var(--sans);
+    border: 0; border-radius: 0; border-bottom: 2px solid transparent;
+    transition: color .15s;
+  }
+  .tabs .tab:hover, .tabs .tab.active { color: var(--wine); border-bottom-color: currentColor }
+  .tabs .tab.active { font-style: italic }
+  .banner { margin: .65rem 0; border-radius: 0; font-size: 1rem }
+  .card {
+    border: 0; border-top: 1px solid var(--border); min-width: 0;
+    padding: 1.18rem 0 .6rem;
+  }
+  .card h2, .tally-name, .detail-head h3 {
+    color: var(--wine); font: italic 1.85rem/1.15 var(--sans);
+    text-transform: none; letter-spacing: -.015em;
+  }
+  .home-chamber { padding-top: 0; border: 0 }
+  .home-chamber .tally-name { font-size: 2.17rem }
+  .grid.two:has(> .home-chamber) { gap: 0 }
+  .home-chamber:first-child { padding-right: clamp(1.3rem,3vw,2.9rem); border-right: 1px solid var(--border) }
+  .home-chamber + .home-chamber { padding-left: clamp(1.3rem,3vw,2.9rem) }
+  .headline { column-gap: .94rem; row-gap: .25rem }
+  .headline .pct { font-weight: 500; font-size: clamp(3rem,5vw,4.7rem); letter-spacing: -.045em }
+  .headline .who { font-size: 1.25rem; line-height: 1.17; color: var(--text) }
+  .home-chamber .headline { align-items: center }
+  .home-chamber .who { flex: 1 1 10rem; max-width: 11rem }
+  .tally-lead { padding: 0; border: none; margin-top: .66rem }
+  .odds { font: italic 1.07rem/1.25 var(--sans); font-variant-numeric: lining-nums }
+  .splitbar { border-radius: 1px; font: 500 1rem/1 var(--sans); font-variant-numeric: lining-nums }
+  .majority-mark { width: 2px }
+  .majority-label { font-size: .88rem }
+  .tally-facts { font: 400 1rem/1.32 var(--sans); font-variant-numeric: lining-nums;
+    gap: .18rem 1.1rem; margin-block: .6rem .2rem }
+  .home-chamber .map-embedded { border-top: 1px solid var(--border); padding-top: .76rem; margin-top: .72rem }
+  .map-sub, .footnote, .market-compare, .pe-lede, .rep-desc, .detail-result { font-size: 1rem; line-height: 1.38 }
+  .map-sub { color: var(--text-dim) }
+  .map-tooltip, .tooltip { font-size: 1rem; border-radius: 0; box-shadow: 1px 3px 8px #211b1b18 }
+  .map-legend { gap: .16rem 1rem }
+  .legend-step, .legend, .tip-row, .market-compare .delta { font-size: .94rem }
+  .legend-step .swatch { border-radius: 1px; width: .7rem; height: .7rem }
+  .legend { flex-wrap: wrap }
+  .app button.reset { font-size: 1rem; border-radius: 2px; border-color: var(--border-strong) }
+  .app button.reset.is-on { background: var(--wine); border-color: var(--wine); color: var(--bg); font-weight: 500 }
+  .app button.reset.home-analysis, .home-actions button.reset.is-on {
+    background: transparent; color: var(--wine); border: 0; padding: .4rem 0;
+    text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px;
+    font: italic 1.22rem/1.35 var(--sans);
+  }
+  .app button.reset.home-analysis { order: 1; width: max-content; justify-self: center }
+  .home-actions { justify-content: flex-start; padding-top: .65rem }
+  .app .home-actions button.reset:hover, .app button.reset.home-analysis:hover { text-decoration-thickness: 2px }
+  .detail { border-top: .32rem solid var(--rail) }
+  .detail section h4, .stat .label, .rep-flips-title, .detail table th, table.races th {
+    font-size: .85rem; font-weight: 500; letter-spacing: .035em;
+  }
+  table.races, .toolbar select, .toolbar input, .detail table, .weight-name, .src .name { font-size: 1rem }
+  .weight-blurb, .weight-value, .weight-count, .race-sub, .momentum-sub, .src .meta, .tip-row .pct, .toolbar .count, .probnum, .pill { font-size: .9rem }
+  .toolbar select, .toolbar input, .src, .pill, .detail-close { border-radius: 2px }
+  .toolbar select, .toolbar input { max-width: 100% }
+  .tally-control, .stat .value { font-weight: 500 }
+  .stat .value { font-size: 1.55rem }
+  .weight-row input[type="range"] { accent-color: var(--wine) }
+  .card :is(.sub,.footnote) { overflow-wrap: anywhere }
+  .projection-livebar { margin-inline: 0 }
+  @media (min-width: 901px) and (max-width: 1140px) {
+    .home-chamber .map-sub { min-height: 2.76em }
+  }
+  @media (max-width: 970px) {
+    .masthead { gap: .86rem }
+    .masthead-meta { text-align: left }
+    .masthead .masthead-meta { flex-basis: 100% }
+  }
+  @media (max-width: 900px) {
+    .home-chamber:first-child { border-right: 0; padding-right: 0 }
+    .home-chamber + .home-chamber { padding-left: 0; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border-strong) }
+    .tabs .tab { font-size: 1.14rem }
+    .tabs { gap: 0 1.3rem }
+  }
+  @media (max-width: 645px) {
+    :root, :root[data-theme] { --ribbon: 3.14rem }
+    .edition nav { gap: .65rem }
+    .edition .news-link::before { margin-right: .65rem }
+    .edition .signature { font-size: 1.14rem }
+    .edition a, .theme-toggle .theme-btn { font-size: 1rem }
+    .masthead { padding-bottom: .95rem }
+    .masthead h1 { font-size: clamp(1.85rem,9.35vw,3rem); margin-bottom: .4rem }
+    .masthead .sub { font-size: 1rem }
+    .masthead .masthead-meta { line-height: 1.32; font-size: .94rem }
+    .tabs { gap: .15rem 1.2rem; margin-bottom: 1.22rem; padding: .45rem 0 }
+    .tabs .tab { padding-block: .46rem .31rem; font-size: 1.12rem }
+    .home-chamber .tally-name { font-size: 1.8rem }
+    .tally-facts { gap: .22rem 1rem }
+    .home-chamber .who { font-size: 1.12rem; flex-basis: 8.2rem }
+    .detail table { font-size: .92rem }
+    .weight-row { grid-template-columns: minmax(0,1fr) auto }
+    .projection-grid .card { min-width: 0 }
+    .projection-livebar { padding-inline: .5rem }
+    .tally-control { flex-wrap: wrap; gap: .5rem }
+    .app button.reset { white-space: normal }
+  }
+  @media (max-width: 365px) {
+    .edition .signature { font-size: 1.05rem }
+    .edition nav, .theme-toggle { gap: .22rem }
+    .theme-toggle .theme-btn { padding-inline: .16rem }
+    .edition .news-link::before { margin-right: .39rem }
+    .tabs { column-gap: .88rem }
+    .tabs .tab { font-size: 1.05rem }
+  }
+}

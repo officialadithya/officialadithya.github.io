@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Since August, I've been working on a forecast for the 2026 U.S. Congressional Elections! View the forecast [here](https://www.mit.edu/~dith/)!
+Since August, I've been working on a forecast for the 2026 U.S. Congressional Elections! View the forecast [here](https://officialadithya.github.io/election-forecast/)!
