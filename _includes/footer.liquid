@@ -1,7 +1,9 @@
+{% assign copyright_year = site.time | date: '%Y' %}
+{% assign updated_date = site.time | date: '%B %d, %Y' %}
 {% if site.footer_fixed %}
   <footer class="fixed-bottom" role="contentinfo">
     <div class="container mt-0">
-      &copy; Copyright {{ site.time | date: '%Y' }}
+      &copy; Copyright {{ site.redesign.copyright_year | default: copyright_year }}
       {{ site.first_name }}
       {{ site.middle_name }}
       {{ site.last_name }}. {{ site.footer_text }}
@@ -9,7 +11,7 @@
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
       {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
+        Last updated: {{ site.redesign.last_updated_date | default: updated_date | escape }}.
       {% endif %}
     </div>
   </footer>
@@ -20,7 +22,7 @@
     {% endif %}
 
     <div class="container">
-      &copy; Copyright {{ site.time | date: '%Y' }}
+      &copy; Copyright {{ site.redesign.copyright_year | default: copyright_year }}
       {{ site.first_name }}
       {{ site.middle_name }}
       {{ site.last_name }}. {{ site.footer_text }}
@@ -28,7 +30,7 @@
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
       {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
+        Last updated: {{ site.redesign.last_updated_date | default: updated_date | escape }}.
       {% endif %}
     </div>
   </footer>

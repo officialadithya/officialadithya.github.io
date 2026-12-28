@@ -1,6 +1,6 @@
 // Import the original single-file export, keeping its application and JSON inline.
 // Run only when replacing the snapshot, e.g. node import-forecast.mjs path/to/forecast.html
-import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
 import {owner, baseurl} from './config.mjs';
 import {withAnalytics} from './analytics.mjs';
 import {strict as assert} from 'node:assert';
@@ -30,5 +30,4 @@ const page=raw
   .replace('<body>', ()=>'<body>\n    '+back)
   .replaceAll('"electionforecast:theme"', '"abh-theme"');
 assert(page.includes('class="edition"') && page.includes('name="robots"') && page.includes('"abh-theme"'));
-mkdirSync('dist/election-forecast',{recursive:true});
-writeFileSync('dist/election-forecast/index.html',withAnalytics(page));
+writeFileSync('templates/forecast.html',withAnalytics(page));

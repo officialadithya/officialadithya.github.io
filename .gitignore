@@ -18,3 +18,7 @@ vendor
 *.log
 *.out
 *.synctex.gz
+
+# Static output and local preview
+/_redesign/dist/
+/_redesign/Adithya-Bhaskara.html
