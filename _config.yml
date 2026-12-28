@@ -17,6 +17,7 @@ icon: 👨🏽‍💻 # the emoji used as the favicon (alternatively, provide im
 
 url: https://officialadithya.github.io # the base hostname & protocol for your site
 baseurl:  # the subpath of your site, e.g. /blog/. Leave blank for root
+timezone: UTC # Keep publication dates in the original GitHub Pages timezone.
 last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
@@ -193,9 +194,6 @@ collections:
       layout: post
     output: true
     permalink: /news/:path/
-  projects:
-    output: false
-    permalink: /projects/:path/
   posts:
     output: true
     permalink: /blog/:year/:title/
@@ -233,26 +231,13 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
-  - "_pages/profiles.md"
-  - "_pages/projects.md"
-  - bin/
-  - CONTRIBUTING.md
-  - CUSTOMIZE.md
-  - Dockerfile
-  - docker-compose.yml
-  - docker-compose-slim.yml
-  - FAQ.md
   - Gemfile
   - Gemfile.lock
-  - INSTALL.md
   - LICENSE
-  - lighthouse_results/
   - package.json
   - package-lock.json
-  - _pages/about_einstein.md
   - purgecss.config.js
   - README.md
-  - readme_preview/
   - vendor
 keep_files:
   - CNAME
@@ -263,9 +248,7 @@ plugins:
   - jekyll-archives
   - jekyll-email-protect
   - jekyll-feed
-  - jekyll-get-json
   - jekyll-imagemagick
-  - jekyll-jupyter-notebook
   - jekyll-link-attributes
   - jekyll-minifier
   - jekyll-paginate-v2
@@ -647,27 +630,6 @@ third_party_libraries:
     version: "5.16.3"
 
 # -----------------------------------------------------------------------------
-# Get external JSON data
-# -----------------------------------------------------------------------------
-
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
-jsonresume:
-  - basics
-  - work
-  - education
-  - publications
-  - projects
-  - volunteer
-  - awards
-  - certificates
-  - skills
-  - languages
-  - interests
-  - references
-
-# -----------------------------------------------------------------------------
 # Redesign
 # -----------------------------------------------------------------------------
 # The settings above follow _config.yml. These additions cover page front
@@ -677,7 +639,7 @@ jsonresume:
 redesign:
   # About page
   profile:
-    image: adithya.jpg # filename in dist/assets/
+    image: adithya.jpg # filename in _redesign/assets/
     alt: adithya.jpg
   affiliation: MIT EECS
   music_email: mahler@mit.edu
@@ -695,7 +657,7 @@ redesign:
 
   # Campus panorama
   campus:
-    image: charles.webp # filename in dist/assets/
+    image: charles.webp # filename in _redesign/assets/
     show_on_homepage: true
     show_on_subpages: true
     description: Sailboats on the Charles River in front of MIT’s Great Dome and Stata Center
@@ -708,6 +670,7 @@ redesign:
   dark_navigation: "#540010"
   dark_background: "#191617"
 
-  # Keep the published dates. Clear either value to use the build date.
-  copyright_year: 2026
-  last_updated_date: "December 03, 2026" # last_updated above controls visibility
+  footer_timezone: America/Denver
+  # Leave blank for the current year and date at build time.
+  copyright_year:
+  last_updated_date: # last_updated above controls visibility

@@ -54,7 +54,7 @@ const url = x => {
 const origin = x => url(x) && x.replace(/\/$/,'')===new URL(x).origin;
 const cv = x => url(x) || (str(x) && /^\/(?!\/)[a-zA-Z0-9_./%+-]+$/.test(x) && !x.split('/').includes('..'));
 const image = x => str(x) && /^[\w-][\w.-]*\.(?:webp|png|avif|jpe?g)$/i.test(x) &&
-  statSync(new URL('./dist/assets/'+x, import.meta.url), {throwIfNoEntry:false})?.isFile();
+  statSync(new URL('./assets/'+x, import.meta.url), {throwIfNoEntry:false})?.isFile();
 const font = x => str(x) && /^[\p{L}\p{N}][\p{L}\p{N} -]*$/u.test(x);
 const count = x => Number.isSafeInteger(x) && x >= 0;
 const year = x => Number.isInteger(x) && x >= 1000 && x <= 9999;
@@ -67,7 +67,7 @@ const messages = {
   cv:'use a path beginning with / or a full URL',
   count:'use a whole number of 0 or more', year:'use a four-digit year',
   font:'use a font family name', color:'use a quoted six-digit hex color such as "#750014"',
-  image:'choose an existing JPG, PNG, AVIF, or WebP filename in dist/assets/',
+  image:'choose an existing JPG, PNG, AVIF, or WebP filename in assets/',
   menu:'list one or more unique page IDs from '+[...menuIds].join(', ')
 };
 function validate(value, schema, path='') {
@@ -123,7 +123,7 @@ const defaults={
     description:'Sailboats on the Charles River in front of MIT’s Great Dome and Stata Center'},
   font:'EB Garamond',accent:'#750014',background:'#fffdf9',
   dark_accent:'#ffa8b3',dark_navigation:'#540010',dark_background:'#191617',
-  copyright_year:2026,last_updated_date:'December 03, 2026'
+  footer_timezone:'America/Denver',copyright_year:null,last_updated_date:null
 };
 const d={...defaults,...jekyll.redesign};
 // Earlier packages exposed two lab fields. Ignore stale copies in installed repositories.
@@ -131,15 +131,16 @@ delete d.lab;
 delete d.lab_url;
 for(const key of ['profile','campus']) d[key]={...defaults[key],...d[key]};
 const today=new Date();
-d.copyright_year ??= today.getFullYear();
-d.last_updated_date ||= today.toLocaleDateString('en-US',{month:'long',day:'2-digit',year:'numeric'});
+const calendar = {timeZone:d.footer_timezone};
+d.copyright_year ??= Number(today.toLocaleDateString('en-US',{...calendar,year:'numeric'}));
+d.last_updated_date ||= today.toLocaleDateString('en-US',{...calendar,month:'long',day:'2-digit',year:'numeric'});
 validate(d,{
   profile:{image,alt:str}, affiliation:nonempty,music_email:mail,
   show_music_note:bool,selected_papers:bool,social:bool,navigation:menu,cv_path:cv,
   law_blog_name:nonempty,law_blog_description:str,
   campus:{image, show_on_homepage:bool, show_on_subpages:bool, description:nonempty},
   font,accent:color,background:color,dark_accent:color,dark_navigation:color,dark_background:color,
-  copyright_year:year,last_updated_date:str
+  footer_timezone:nonempty,copyright_year:year,last_updated_date:str
 },'redesign.');
 
 const link=(key,prefix)=>text(jekyll[key]) ? prefix+text(jekyll[key]) : '';
