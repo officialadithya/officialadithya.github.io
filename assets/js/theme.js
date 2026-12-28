@@ -4,7 +4,7 @@ const siteThemeKey = "abh-theme";
 let determineThemeSetting = () => {
   try {
     return localStorage.getItem(siteThemeKey) === "dark" ? "dark" : "light";
-  } catch {
+  } catch (error) {
     return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   }
 };
@@ -20,7 +20,7 @@ let setThemeSetting = (setting) => {
   const mode = setting === "system" ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : setting;
   try {
     localStorage.setItem(siteThemeKey, mode);
-  } catch {}
+  } catch (error) {}
   applyTheme(mode);
 };
 
