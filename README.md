@@ -15,7 +15,7 @@ The folder includes 30 HTML pages, seven PDFs, locally hosted fonts and the port
 
 Edit the repository’s root `_config.yml` to change the site settings. Both Jekyll and the build in `_redesign/` read that file.
 
-The `redesign` section at the end controls the appearance, navigation and page-specific settings. Both builds use the site timezone for the footer.
+The `redesign` section at the end controls the appearance, navigation and page-specific settings. Both builds use the same local time for the footer, independently of the publication dates.
 
 | To change | Edit |
 | --- | --- |
@@ -24,7 +24,7 @@ The `redesign` section at the end controls the appearance, navigation and page-s
 | Contact and profiles | Use `email`, `contact_note`, `scholar_userid`, `linkedin_username`, `x_username`, `instagram_id` and `bluesky_url`. Use the same handles or IDs as the original. Clear a field to hide its profile link. |
 | News preview | Set `announcements.limit` to a number or leave it blank for all items. Set `announcements.enabled` to false to hide the preview. The News archive stays available. |
 | Blog | Use `blog_name`, `blog_description`, `display_tags` and `display_categories`. The law blog uses `law_blog_display_tags`, `law_blog_display_categories` and its heading and description in `redesign`. |
-| Footer | Edit `footer_text`. Set `last_updated: false` to hide the date. Each build uses the current date in `timezone` (America/Denver). Leave `redesign.copyright_year` and `redesign.last_updated_date` blank unless you want fixed values. |
+| Footer | Edit `footer_text`. Set `last_updated: false` to hide the date. Each build uses the current date in `redesign.footer_timezone` (America/Denver). Leave `redesign.copyright_year` and `redesign.last_updated_date` blank unless you want fixed values. |
 | Homepage and menu | Edit `redesign.profile.image`, `redesign.selected_papers`, `redesign.social`, `redesign.navigation` and `redesign.cv_path`. Hide a menu entry by removing its ID. Its URL still works. |
 | Appearance | Use `enable_darkmode`, `enable_medium_zoom` and `navbar_fixed` for the reading pages. The font, colors and campus art are under `redesign`. Put images in `assets/` with simple filenames. |
 | Google Analytics | Set `enable_google_analytics` to true and supply a GA4 measurement ID in `google_analytics`. Set the switch to false and rebuild to remove the tag. |

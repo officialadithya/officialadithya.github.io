@@ -123,7 +123,7 @@ const defaults={
     description:'Sailboats on the Charles River in front of MIT’s Great Dome and Stata Center'},
   font:'EB Garamond',accent:'#750014',background:'#fffdf9',
   dark_accent:'#ffa8b3',dark_navigation:'#540010',dark_background:'#191617',
-  copyright_year:null,last_updated_date:null
+  footer_timezone:'America/Denver',copyright_year:null,last_updated_date:null
 };
 const d={...defaults,...jekyll.redesign};
 // Earlier packages exposed two lab fields. Ignore stale copies in installed repositories.
@@ -131,7 +131,7 @@ delete d.lab;
 delete d.lab_url;
 for(const key of ['profile','campus']) d[key]={...defaults[key],...d[key]};
 const today=new Date();
-const calendar = jekyll.timezone ? {timeZone:jekyll.timezone} : {};
+const calendar = {timeZone:d.footer_timezone};
 d.copyright_year ??= Number(today.toLocaleDateString('en-US',{...calendar,year:'numeric'}));
 d.last_updated_date ||= today.toLocaleDateString('en-US',{...calendar,month:'long',day:'2-digit',year:'numeric'});
 validate(d,{
@@ -140,7 +140,7 @@ validate(d,{
   law_blog_name:nonempty,law_blog_description:str,
   campus:{image, show_on_homepage:bool, show_on_subpages:bool, description:nonempty},
   font,accent:color,background:color,dark_accent:color,dark_navigation:color,dark_background:color,
-  copyright_year:year,last_updated_date:str
+  footer_timezone:nonempty,copyright_year:year,last_updated_date:str
 },'redesign.');
 
 const link=(key,prefix)=>text(jekyll[key]) ? prefix+text(jekyll[key]) : '';
