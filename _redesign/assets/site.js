@@ -1,30 +1,4 @@
 (() => {
-  const themeButton = document.querySelector('.theme');
-  const page = document.documentElement;
-  if (themeButton) {
-    const updateButton = () => {
-      const label = 'Change theme';
-      themeButton.setAttribute('aria-pressed', String(page.dataset.theme === 'dark'));
-      themeButton.setAttribute('aria-label', label);
-      themeButton.title = label;
-      themeButton.hidden = false;
-    };
-    themeButton.addEventListener('click', () => {
-      const mode = page.dataset.theme === 'dark' ? 'light' : 'dark';
-      page.dataset.theme = mode;
-      try { localStorage.setItem('abh-theme', mode); } catch {}
-      updateButton();
-    });
-    updateButton();
-
-    window.addEventListener('pageshow', () => {
-      try {
-        page.dataset.theme = localStorage.getItem('abh-theme') || 'light';
-      } catch {}
-      updateButton();
-    });
-  }
-
   const panorama = document.querySelector('.panorama');
   if (panorama && typeof panorama.showModal === 'function') {
     for (const graphic of document.querySelectorAll('.river')) {
