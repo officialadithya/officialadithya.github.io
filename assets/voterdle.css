@@ -2,21 +2,32 @@
 @font-face{font-family:"EB Garamond";font-weight:400;src:url("../assets/fonts/EBGaramond-Regular.woff") format("woff");font-display:swap}
 @font-face{font-family:"EB Garamond";font-weight:500 900;src:url("../assets/fonts/EBGaramond-Medium.woff") format("woff");font-display:swap}
 @font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;src:url("../assets/fonts/EBGaramond-Italic.woff") format("woff");font-display:swap}
-:root { --book:"EB Garamond",Garamond,Georgia,serif; --paper:#fffdf9; --ink:#211b1b; --ink-2:#2d2726; --ink-3:#665c5b; --rule:#c7b6ae; --rule-2:#e7ded8; --card: #fffdf9 }
-:root[data-theme="dark"] { --paper:#191617; --card:#211d1f; --brand:#ffabb6; --ink-3:#c7bcb8 }
-@media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) { --paper:#191617; --card:#211d1f; --brand:#ffabb6; --ink-3:#c7bcb8 }
-}
+:root { color-scheme:light; --book:"EB Garamond",Garamond,Georgia,serif; --paper:#fffdf9; --ink:#211b1b; --ink-2:#2d2726; --ink-3:#665c5b; --rule:#c7b6ae; --rule-2:#e7ded8; --card: #fffdf9 }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#191617; --card:#211d1f; --brand:#ffabb6; --ink-3:#c7bcb8 }
 body { font-family:var(--book); font-size:1.19rem }
 h1,h2,h3,.ui,.mono,.btn,.tab,input[type=text],.glyph,.val,.modal h3,.modal .lbl { font-family:var(--book) !important }
 .wrap { padding:clamp(1rem,3.4vw,3rem) clamp(1rem,4vw,3.1rem) 3rem; max-width:76rem; gap:1.45rem }
-header.mast { border-top:0; padding:0 0 1.4rem; gap:1.28rem }
+header.mast { position:relative; border-top:0; padding:0 0 1.4rem; gap:1.28rem }
 .mast h1 { font-size:clamp(3rem,7.6vw,5.2rem); letter-spacing:-.034em; font-weight:400; text-transform:none; line-height:1.03 }
 .mast .sub,.backlink,.tab,.btn,.panel h2,.modal h3,.modal .lbl { text-transform:none !important; letter-spacing:0 !important; font-weight:400 }
 .backlink { font-size:1.14rem; line-height:1.4; color:var(--brand); margin-bottom:1.55rem }
 .backlink:hover { text-decoration:underline; text-underline-offset:.22em }
 .mast .sub { font-size:1.37rem; font-style:italic }
 .mast-actions { flex-wrap:wrap; gap:.6rem }
+.theme {
+  position:absolute; top:-.5rem; right:-.6rem; padding:.6rem;
+  border:0; background:none; color:var(--ink-3); cursor:pointer;
+}
+.theme:hover { color:var(--brand) }
+[data-theme="dark"] .theme:hover { color:#ffa8b3 }
+.theme:focus-visible { outline:2px solid var(--brand); outline-offset:2px }
+.theme .icon {
+  display:block; width:1.42rem; height:1.42rem;
+  stroke:currentColor; stroke-width:1.7; fill:none; stroke-linejoin:round; stroke-linecap:round;
+}
+.theme .sun, [data-theme="dark"] .theme .moon { display:none }
+[data-theme="dark"] .theme .sun { display:block }
+@media(max-width:50rem) { .theme .icon { width:1.13rem; height:1.13rem } }
 .btn { padding:.48rem .9rem; line-height:1.24; font-size:1.12rem; border-radius:2px }
 .btn.primary { background:#750014; border-color:#750014; color:#fffdf9 }
 .tab { padding:.28rem 1.35rem .65rem; font-size:1.4rem; line-height:1.2 }

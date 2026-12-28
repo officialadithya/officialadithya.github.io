@@ -20,6 +20,57 @@
   document.head.appendChild(tag);
 })();
 </script>
+<script>// This script runs in the head of both the reading pages and Voterdle.
+(() => {
+  const key = "abh-theme";
+  const root = document.documentElement;
+  // The one-file preview embeds Voterdle in a same-origin srcdoc. Its parent
+  // owns the preference even when the browser blocks storage for local files.
+  const preview = location.href === "about:srcdoc" && window.frameElement?.id === "voterdle";
+  const host = preview ? parent.document.documentElement : null;
+  let button;
+
+  function apply(value) {
+    const dark = value === "dark";
+    root.dataset.theme = dark ? "dark" : "light";
+    button?.setAttribute("aria-pressed", String(dark));
+  }
+
+  function sync() {
+    if (host) return apply(host.dataset.theme);
+    try {
+      apply(localStorage.getItem(key));
+    } catch {
+      apply(root.dataset.theme);
+    }
+  }
+
+  sync();
+  if (host) {
+    new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ["data-theme"] });
+  } else {
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  }
+  window.addEventListener("pageshow", sync);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    button = document.querySelector("button.theme");
+    if (!button) return;
+    apply(root.dataset.theme);
+    button.title = button.getAttribute("aria-label");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      if (host) return parent.document.querySelector("button.theme")?.click();
+      apply(root.dataset.theme === "dark" ? "light" : "dark");
+      try {
+        localStorage.setItem(key, root.dataset.theme);
+      } catch {}
+    });
+  });
+})();
+</script>
 
 <style>
 :root{
@@ -33,20 +84,6 @@
   --miss-bg:rgba(139,149,158,.15); --miss-ink:#6f777f;
   --up:#00369f; --up-bg:#dde7f6; --down:#8a5a12; --down-bg:#f6ead3;
   --shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.10);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-  --paper:#1c1c1d; --card:#212529; --ink:#e8e8e8; --ink-2:#c7ccd1; --ink-3:#8b959e;
-  --rule:#424246; --rule-2:#32323a;
-  --brand:#ff1423; --brand-soft:rgba(255,20,35,.13);
-  --yes:#5fbfa3; --yes-bg:#16302a; --yes-ink:#8fd8c1;
-  --no:#e1785f; --no-bg:#33201b; --no-ink:#f0a48f;
-  --na:#8b959e; --na-bg:rgba(139,149,158,.16);
-  --hit:#5fbfa3; --hit-bg:#1b3a32;
-  --miss-bg:rgba(139,149,158,.14); --miss-ink:#9aa1a9;
-  --up:#8fb0e0; --up-bg:#1a2536; --down:#d8a860; --down-bg:#302713;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
-}
 }
 :root[data-theme="dark"]{
   --paper:#1c1c1d; --card:#212529; --ink:#e8e8e8; --ink-2:#c7ccd1; --ink-3:#8b959e;
@@ -89,9 +126,6 @@ button,input{font:inherit;color:inherit}
 .btn:focus-visible,input:focus-visible,.cell:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
 .btn.primary:hover{opacity:.88}
-.btn-theme{display:inline-flex;align-items:center;gap:6px;min-width:84px;justify-content:center}
-.btn-theme #theme-icon{font-size:12px;line-height:1}
-
 /* ---- tabs ---- */
 nav.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule)}
 .tab{font-family:var(--book);font-size:13px;font-weight:600;letter-spacing:.06em;
@@ -219,17 +253,6 @@ dl.axl dd{margin:1px 0 0;font-size:14px;color:var(--ink-2)}
 }
 </style>
 <link rel="stylesheet" href="../assets/voterdle.css">
-<script>
-/* Runs before any body content is parsed, so an explicit light/dark choice is applied
-   before the first paint. Without this the page renders in the default theme and then
-   flips once the main script runs. "auto" needs nothing -- the CSS media query covers it. */
-(function(){try{
-  var K="theme";
-  var t=localStorage.getItem(K);
-  if(t==="system")t="auto";
-  if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
-}catch(e){}})();
-</script>
 <script defer src="../assets/local.js"></script>
 </head>
 <body>
@@ -241,7 +264,10 @@ dl.axl dd{margin:1px 0 0;font-size:14px;color:var(--ink-2)}
       <div class="sub" id="subtitle">Guess the voting rule &middot; four tries</div>
     </div>
     <div class="mast-actions">
-      <button class="btn btn-theme" id="btn-theme" aria-label="Colour theme"><span id="theme-icon" aria-hidden="true"></span><span id="theme-label">Auto</span></button>
+      <button class="theme" aria-label="Change theme" hidden type="button">
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="icon moon"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.1a9 9 0 1 0 11 11.1Z"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="icon sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2.4M12 20.6V23M1 12h2.4M20.6 12H23M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M19.8 4.2l-1.7 1.7M5.9 18.1l-1.7 1.7"/></svg>
+</button>
       <button class="btn" id="btn-how">How to play</button>
       <button class="btn" id="btn-about">Sources</button>
     </div>
@@ -648,32 +674,6 @@ document.getElementById("btn-about").onclick=()=>openModal(
    <h3 style="font-family:Archivo;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 8px">Sources</h3>
    <p class="proof">Criterion values were cross-checked against Wikipedia's
    <i>comparison of electoral systems</i> criteria table and against <i>electowiki</i>.</p>`);
-
-/* ---------- colour theme ---------- */
-const THEME_KEY="theme", THEMES=["auto","light","dark"];
-/* al-folio writes "system" where this page says "auto" */
-const toStore=t=>t==="auto"?"system":t;
-const fromStore=t=>t==="system"?"auto":t;
-const THEME_ICON={auto:"\u25D0",light:"\u25CB",dark:"\u25CF"};
-const THEME_NAME={auto:"Auto",light:"Light",dark:"Dark"};
-function readTheme(){try{const t=fromStore(localStorage.getItem(THEME_KEY));return THEMES.includes(t)?t:"auto";}catch(e){return "auto";}}
-function applyTheme(t){
-  const root=document.documentElement;
-  if(t==="auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme",t);
-  const i=document.getElementById("theme-icon"), l=document.getElementById("theme-label");
-  if(i) i.textContent=THEME_ICON[t];
-  if(l) l.textContent=THEME_NAME[t];
-  const b=document.getElementById("btn-theme");
-  if(b) b.title=t==="auto"?"Theme: follows your system":"Theme: always "+THEME_NAME[t].toLowerCase();
-}
-let theme=readTheme();
-applyTheme(theme);
-try{document.documentElement.setAttribute("data-theme-setting",toStore(theme));}catch(e){}
-document.getElementById("btn-theme").onclick=()=>{
-  theme=THEMES[(THEMES.indexOf(theme)+1)%THEMES.length];
-  try{localStorage.setItem(THEME_KEY,toStore(theme));document.documentElement.setAttribute("data-theme-setting",toStore(theme));}catch(e){}
-  applyTheme(theme);
-};
 
 /* ---------- boot ---------- */
 document.querySelector("#grid thead").innerHTML=headerRow();
