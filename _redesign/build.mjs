@@ -4,7 +4,7 @@ import { highlightBibtex } from './bibtex.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { news, essays, invitation, abstract, lawEssays, courses, symphonies, bio, scholar, email, bibtex } from './content.mjs';
 import {config, escape, owner, jekyll, baseurl} from './config.mjs';
-import {renderAssets} from './render-assets.mjs';
+import {renderAssets,themeScript,themeButton} from './render-assets.mjs';
 import {withAnalytics} from './analytics.mjs';
 const {site, links:profilesConfig, homepage, campus, footer}=config;
 const river='<div class="river" aria-hidden="true"></div>';
@@ -19,10 +19,6 @@ export const paths = {
 };
 const envelope = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>';
 const cap = '<svg class="icon cap" viewBox="0 0 26 24" aria-hidden="true"><path d="m1 9 12-5 12 5-12 5zM6 11.3v6q7 5.1 14 0v-6M24 10v6"/><circle cx="24" cy="17" r=".9" /></svg>';
-const theme = `<button class="theme" aria-label="Change theme" hidden type="button">
-  <svg aria-hidden="true" viewBox="0 0 24 24" class="icon moon"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.1a9 9 0 1 0 11 11.1Z"/></svg>
-  <svg aria-hidden="true" viewBox="0 0 24 24" class="icon sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v2.4M12 20.6V23M1 12h2.4M20.6 12H23M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M19.8 4.2l-1.7 1.7M5.9 18.1l-1.7 1.7"/></svg>
-</button>`;
 const notes = `<svg class="notes" aria-hidden="true" viewBox="0 0 57 53" fill="currentColor">
   <path d="M10 34.8q-2-9.2-3.9-21.4c-.4-1.5 1.5-1.9 2.5-2.4L30 2q2.8-.9 2.9 1.2l4.4 22.3c.7 4.6-2.2 7.5-6.2 9-4.3 1.6-8.7-.8-6.1-5.1 1.8-2.6 6-4.5 9.9-3L31.4 9 9.6 18.1l3.2 17.2c.5 3.2-.9 5.6-4.6 7.7-3.9 2.2-9.3 1.4-8.1-3.2 1.1-3.9 6.8-6.5 9.9-5Z"/>
   <path d="M45.5 41.6 49.7 23c.1-1 .9-1.1 1.5-.1.1 4.2 7.6 8.2 3.5 14.1-.7.9-1.5.3-1-.8 1.2-3.3-2.6-5.2-3.6-6.7l-2.9 14.1c-1.4 7.3-13.6 8.2-11.8 2.3.9-3.1 5.9-5.5 10.1-4.3Z"/>
@@ -222,7 +218,7 @@ for (const {key, title:label, path, section, html:contents, layout, independent}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${site.keywords ? '<meta name="keywords" content="'+escape(site.keywords)+'">\n  ' : ''}${site.description ? '<meta name="description" content="'+escape(site.description)+'">\n  ' : ''}<title>${isHome ? '' : label + ' | '}${owner}</title>
-  ${jekyll.enable_darkmode ? `<script>try{if(localStorage.getItem('abh-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>` : ''}
+  ${themeScript}
   <link rel="stylesheet" href="${root}assets/site.css">
   <script defer src="${root}assets/local.js"></script>
   <script defer src="${root}assets/site.js"></script>
@@ -238,7 +234,7 @@ for (const {key, title:label, path, section, html:contents, layout, independent}
     </nav>
   </header>
   <div class="reading">
-  ${jekyll.enable_darkmode ? theme : ''}
+  ${themeButton}
   <main id="main" class="${isHome ? 'home' : 'subpage ' + section + (layout ? ' '+layout : '')}">
     ${contents}
     ${!isHome && campus.show_on_subpages ? river : ''}
