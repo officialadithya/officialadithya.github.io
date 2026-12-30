@@ -4,7 +4,7 @@ import { highlightBibtex } from './bibtex.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { news, essays, invitation, abstract, lawEssays, courses, symphonies, bio, scholar, email, bibtex } from './content.mjs';
 import {config, escape, owner, jekyll, baseurl} from './config.mjs';
-import {renderAssets,themeScript,themeButton} from './render-assets.mjs';
+import {renderAssets,themeScript,themeButton,favicon} from './render-assets.mjs';
 import {withAnalytics} from './analytics.mjs';
 const {site, links:profilesConfig, homepage, campus, footer}=config;
 const river='<div class="river" aria-hidden="true"></div>';
@@ -219,6 +219,7 @@ for (const {key, title:label, path, section, html:contents, layout, independent}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${site.keywords ? '<meta name="keywords" content="'+escape(site.keywords)+'">\n  ' : ''}${site.description ? '<meta name="description" content="'+escape(site.description)+'">\n  ' : ''}<title>${isHome ? '' : label + ' | '}${owner}</title>
   ${themeScript}
+  ${favicon(root)}
   <link rel="stylesheet" href="${root}assets/site.css">
   <script defer src="${root}assets/local.js"></script>
   <script defer src="${root}assets/site.js"></script>

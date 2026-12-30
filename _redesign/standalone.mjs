@@ -7,7 +7,12 @@ import {withoutAnalytics} from './analytics.mjs';
 import {config, owner, imageMime, baseurl} from './config.mjs';
 const root=config.site.url;
 const read=path=>{
-  const data=readFileSync('dist/'+path,'utf8');
+  let data=readFileSync('dist/'+path,'utf8');
+  // The preview has a single browser tab. Only its outer document needs the icon.
+  if (path.endsWith('.html')) {
+    data=data.replace(/<link rel="icon" href="(?:\.\.\/)*(assets\/img\/[\w.-]+)">/,(_,file)=>
+      path==='index.html' ? '<link rel="icon" href="data:'+imageMime(file)+';base64,'+base64(file)+'">' : '');
+  }
   if(!baseurl || !path.endsWith('.html')) return data;
   return data.replaceAll('href="'+baseurl+'/', 'href="/').replaceAll('data="'+baseurl+'/', 'data="/');
 };
