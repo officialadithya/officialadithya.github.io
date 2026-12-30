@@ -3,6 +3,11 @@ import {cpSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {config,owner,baseurl,jekyll} from './config.mjs';
 import {withAnalytics} from './analytics.mjs';
 
+// Use Jekyll's icon setting in the static build, including the two standalone apps.
+const iconPath = /^[\w-][\w.-]*\.(png|ico|svg|jpe?g|webp)$/i.test(jekyll.icon)
+  ? 'assets/img/' + jekyll.icon : '';
+export const favicon = root => iconPath ? `<link rel="icon" href="${root}${iconPath}">` : '';
+
 export const themeScript = jekyll.enable_darkmode
   ? '<script>' + readFileSync('templates/theme.js', 'utf8') + '</script>'
   : '';
@@ -16,6 +21,7 @@ export function renderAssets() {
   mkdirSync('dist/voterdle',{recursive:true});
   mkdirSync('dist/election-forecast',{recursive:true});
   cpSync('assets','dist/assets',{recursive:true});
+  if (iconPath) cpSync('../'+iconPath, 'dist/'+iconPath);
   cpSync('../assets/pdf','dist/assets/pdf',{recursive:true});
   const {site,appearance,links,campus}=config;
   const values = {
@@ -42,7 +48,9 @@ export function renderAssets() {
     .replace(/<a href="[^"]*" class="news-link">/,()=>'<a href="'+baseurl+'/news/" class="news-link">');
   outputs.set(path,next);
   for(const [dest,body] of outputs) {
-    const result=dest.endsWith('.html') ? withAnalytics(body) : body;
+    const result=dest.endsWith('.html')
+      ? withAnalytics(body.replace('</title>', '</title>\n  '+favicon('../')))
+      : body;
     writeFileSync(dest,result);
   }
 }

@@ -177,4 +177,4 @@ export const config={
 };
 export const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export const owner = escape(config.site.name);
-export const imageMime = path => 'image/'+path.split('.').at(-1).toLowerCase().replace(/^jpg$/,'jpeg');
+export const imageMime = path => 'image/'+path.split('.').at(-1).toLowerCase().replace(/^jpg$/,"jpeg").replace(/^ico$/,"x-icon").replace(/^svg$/,"svg+xml");
